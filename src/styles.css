@@ -1,0 +1,105 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-gold: var(--gold);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-border: var(--border);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--coral);
+  --color-ring: var(--ink);
+  --font-display: "Bebas Neue", "Anton", Impact, sans-serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+  --shadow-retro: 4px 4px 0 0 var(--ink);
+  --shadow-retro-sm: 2px 2px 0 0 var(--ink);
+}
+
+:root {
+  --paper: oklch(0.965 0.018 85);
+  --background: var(--paper);
+  --ink: oklch(0.12 0.01 60);
+  --foreground: var(--ink);
+  --coral: oklch(0.58 0.205 25);
+  --gold: oklch(0.78 0.14 80);
+  --field: oklch(0.45 0.12 145);
+  --field-line: oklch(0.96 0.02 145);
+  --card: oklch(0.985 0.012 85);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --border: var(--ink);
+}
+
+@layer base {
+  html, body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  body {
+    background-image:
+      radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 22px 22px, 60px 60px;
+    background-position: 0 0, 11px 11px;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@utility bg-paper {
+  background-color: var(--paper);
+}
+@utility text-paper {
+  color: var(--paper);
+}
+@utility bg-ink {
+  background-color: var(--ink);
+}
+@utility text-ink {
+  color: var(--ink);
+}
+@utility border-ink {
+  border-color: var(--ink);
+}
+@utility bg-coral {
+  background-color: var(--coral);
+}
+@utility text-coral {
+  color: var(--coral);
+}
+@utility bg-gold {
+  background-color: var(--gold);
+}
+@utility bg-field {
+  background-color: var(--field);
+}
+@utility shadow-retro {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+@utility shadow-retro-sm {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+@utility font-display {
+  font-family: var(--font-display);
+}
